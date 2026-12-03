@@ -750,3 +750,72 @@ tbody tr:hover {
     font-size: 18px;
   }
 }
+
+/* ============ Quantity stepper (− / + buttons) ============ */
+.item-row {
+  grid-template-columns: 1fr 130px 40px;
+}
+
+.qty-stepper {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.qty-stepper:focus-within {
+  outline: 2px solid var(--primary);
+  outline-offset: -1px;
+}
+
+.qty-stepper:has(.is-invalid) {
+  border-color: var(--danger);
+}
+
+.qty-stepper .input {
+  border: none;
+  border-radius: 0;
+  text-align: center;
+  min-width: 0;
+  padding: 9px 4px;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.qty-stepper .input:focus {
+  outline: none;
+}
+
+/* Hide the browser's own tiny arrows */
+.qty-stepper .input::-webkit-outer-spin-button,
+.qty-stepper .input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.qty-btn {
+  width: 36px;
+  flex-shrink: 0;
+  border: none;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+@media (max-width: 600px) {
+  .item-row {
+    grid-template-columns: 1fr 40px;
+  }
+
+  .item-row select {
+    grid-column: 1 / -1;
+  }
+}

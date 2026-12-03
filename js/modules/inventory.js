@@ -254,8 +254,16 @@ function openAdjustModal(productId, onDone) {
 
         <div class="field">
           <label for="adj-quantity">Quantity</label>
-          <input class="input" id="adj-quantity" name="quantity" type="number"
-            min="1" step="1" placeholder="e.g. 10" />
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" data-qty="-1" aria-label="Decrease quantity">
+              <i class="bi bi-dash"></i>
+            </button>
+            <input class="input" id="adj-quantity" name="quantity" type="number"
+              min="1" step="1" placeholder="e.g. 10" />
+            <button type="button" class="qty-btn" data-qty="1" aria-label="Increase quantity">
+              <i class="bi bi-plus"></i>
+            </button>
+          </div>
           <div class="field-error" data-error-for="quantity"></div>
         </div>
 
@@ -309,6 +317,19 @@ function openAdjustModal(productId, onDone) {
   updatePreview();
   typeSelect.addEventListener("change", updatePreview);
   quantityInput.addEventListener("input", updatePreview);
+
+  form.querySelectorAll("[data-qty]").forEach((button) => {
+    button.addEventListener("click", () => {
+      // Decrease can never go above the current stock.
+      const max = typeSelect.value === "decrease" ? product.stock : MAX_STOCK;
+      const current = Number.parseInt(quantityInput.value, 10);
+      const base = Number.isInteger(current) && current >= 1 ? current : 0;
+
+      quantityInput.value = Math.max(1, Math.min(max, base + Number(button.dataset.qty)));
+      quantityInput.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+  });
+
   clearErrorOnInput(form);
 
   form.addEventListener("submit", (event) => {
