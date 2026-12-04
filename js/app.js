@@ -2,14 +2,7 @@
 
 import { load, save, KEYS } from "./storage.js";
 import { sleep } from "./utils.js";
-import {
-  loaderHtml,
-  errorStateHtml,
-  showToast,
-  openModal,
-  confirmDialog,
-} from "./ui.js";
-import { logActivity, getActivities } from "./activity.js";
+import { loaderHtml, errorStateHtml } from "./ui.js";
 import { seedIfFirstRun } from "./seed.js";
 
 import * as dashboard from "./modules/dashboard.js";
@@ -129,7 +122,6 @@ themeBtn.addEventListener("click", () => {
 initTheme();
 
 // On the very first visit with no data, load the demo data once.
-// Delete this block if you do not want demo data to load by itself.
 try {
   seedIfFirstRun();
 } catch (error) {
@@ -141,6 +133,3 @@ if (!location.hash || !routes[getRouteName()]) {
 }
 
 renderRoute();
-
-// TEMPORARY: only for testing in the browser console. We will remove this in Part 8.
-window.__sf = { showToast, openModal, confirmDialog, logActivity, getActivities };
