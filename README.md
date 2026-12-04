@@ -2,7 +2,7 @@
 
 A working inventory and order management system for a fictional e-commerce business. It is built with **HTML5, CSS3 and vanilla JavaScript (ES6+)**, with no frontend framework. All data is saved in the browser with **LocalStorage**.
 
-- **Live demo:** https://YOUR-LIVE-LINK.vercel.app
+- **Live demo:** https://stockflow-delta-nine.vercel.app
 - **Repository:** https://github.com/iamminhaz31/stockflow
 - **AI usage report:** [AI_USAGE.md](AI_USAGE.md)
 
