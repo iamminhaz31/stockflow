@@ -77,7 +77,7 @@ function getVisibleProducts(products) {
 
 const MAX_VALUE = 1000000;
 
-function validateProduct(values, products, { editingId = null, isEdit = false }) {
+export function validateProduct(values, products, { editingId = null, isEdit = false }) {
   const errors = {};
 
   // Name

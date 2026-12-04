@@ -10,12 +10,14 @@ import {
   confirmDialog,
 } from "./ui.js";
 import { logActivity, getActivities } from "./activity.js";
+import { seedIfFirstRun } from "./seed.js";
 
 import * as dashboard from "./modules/dashboard.js";
 import * as products from "./modules/products.js";
 import * as inventory from "./modules/inventory.js";
 import * as orders from "./modules/orders.js";
 import * as activityLog from "./modules/activity-log.js";
+import * as dataPage from "./modules/data.js";
 
 /* ---------- Elements ---------- */
 
@@ -35,6 +37,7 @@ const routes = {
   inventory: { title: "Inventory", module: inventory },
   orders: { title: "Orders", module: orders },
   activity: { title: "Activity Log", module: activityLog },
+  data: { title: "Data & Reports", module: dataPage },
 };
 
 const DEFAULT_ROUTE = "dashboard";
@@ -124,6 +127,14 @@ themeBtn.addEventListener("click", () => {
 /* ---------- Start ---------- */
 
 initTheme();
+
+// On the very first visit with no data, load the demo data once.
+// Delete this block if you do not want demo data to load by itself.
+try {
+  seedIfFirstRun();
+} catch (error) {
+  console.error("Demo data could not be loaded:", error);
+}
 
 if (!location.hash || !routes[getRouteName()]) {
   history.replaceState(null, "", `#/${DEFAULT_ROUTE}`);
